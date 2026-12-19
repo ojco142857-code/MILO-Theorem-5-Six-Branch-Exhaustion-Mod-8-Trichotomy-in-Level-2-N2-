@@ -1,0 +1,35 @@
+VERIFICACION FINAL LEAN 4.36.0 + MATHLIB
+Teorema #5 de MILO (teorema_maestro_agotamiento_nivel_2 — Esquema Maestro de Agotamiento Constructivo del Nivel 2)
+Fecha local (Honda, Tolima): 2026-12-18
+
+1. Toolchain y entorno:
+   - Lean: leanprover/lean4:v4.36.0 (x86_64-w64-windows-gnu)
+   - Mathlib: v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+   - Paquete Lake / Manifiesto: Teorema5AgotamientoNivel2
+   - Ejecucion en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0
+
+2. Resultados de compilacion:
+   - Teorema5AgotamientoNivel2.lean            -> EXIT_CODE=0 (0 errores, 0 advertencias, 0 sorry, 0 sorryAx)
+   - Teorema5AgotamientoNivel2Verificado.lean  -> EXIT_CODE=0 (0 errores, 0 advertencias, 0 sorry, 0 sorryAx)
+   - Sin uso de native_decide en ningun modulo.
+
+3. Auditoria de axiomas (#print axioms):
+   - MILO.Teorema5.teorema_maestro_agotamiento_nivel_2           : 0 axiomas (does not depend on any axioms)
+   - MILO.Teorema5Verificado.teorema_maestro_agotamiento_nivel_2 : 0 axiomas (does not depend on any axioms)
+   - MILO.Teorema5Verificado.equiv_ramas_nivel2_fin6             : [propext]
+   - MILO.Teorema5Verificado.tricotomia_biprimo_mod8             : [propext, Classical.choice, Quot.sound]
+   - MILO.Teorema5Verificado.independencia_seis_hipotesis_N2     : 0 axiomas (does not depend on any axioms)
+   - MILO.Teorema5Verificado.ejes_mixtos_con_coprimalidad        : [propext, Quot.sound]
+   - MILO.Teorema5Verificado.testigos_centros_biprimos_referencia: [propext]
+   - MILO.Teorema5Verificado.teorema_5_maestro                   : [propext, Classical.choice, Quot.sound]
+
+4. Verificacion independiente en SymPy (aritmetica exacta):
+   - PRUEBAS/verificar_teorema_5_sympy.py -> TEOREMA_5_SYMPY_OK
+   - Comprobadas tricotomia mod 8, identidades de ejes mixtos, clasificacion de los centros
+     biprimos 65, 221, 325, 425, 697 y particion exhaustiva de los 55 pares p < q < 100.
+
+5. Alcance honesto:
+   - Queda certificado incondicionalmente el esquema de agotamiento de las 6 ramas de Nivel 2
+     y sus cinco motores estructurales.
+   - Permanecen abiertos el cierre global de N3, el problema 8/9 positivo, un segundo 7/9
+     distinto de AB1 y el problema general 9/9 estrictamente positivo (omega(E) >= 4).

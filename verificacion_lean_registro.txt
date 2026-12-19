@@ -1,0 +1,18 @@
+﻿=== VERIFICACION SERIAL LEAN 4.36.0 + MATHLIB — TEOREMA #5 DE MILO (teorema_maestro_agotamiento_nivel_2) ===
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+--- [1/2] Compilacion de Teorema5AgotamientoNivel2.lean ---
+'MILO.Teorema5.teorema_maestro_agotamiento_nivel_2' does not depend on any axioms
+EXIT_CODE_1=0
+
+--- [2/2] Compilacion de Teorema5AgotamientoNivel2Verificado.lean ---
+'MILO.Teorema5Verificado.teorema_maestro_agotamiento_nivel_2' does not depend on any axioms
+'MILO.Teorema5Verificado.equiv_ramas_nivel2_fin6' depends on axioms: [propext]
+'MILO.Teorema5Verificado.tricotomia_biprimo_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema5Verificado.independencia_seis_hipotesis_N2' does not depend on any axioms
+'MILO.Teorema5Verificado.ejes_mixtos_con_coprimalidad' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema5Verificado.testigos_centros_biprimos_referencia' depends on axioms: [propext]
+'MILO.Teorema5Verificado.teorema_5_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2=0
+
+LEAN_ACTIVOS: 0

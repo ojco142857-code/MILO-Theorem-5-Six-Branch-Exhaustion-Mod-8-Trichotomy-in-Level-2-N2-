@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{164mm}
+\setlength{\oddsidemargin}{-2.4mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\textheight}{244mm}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{lemma}[theorem]{Lema}
+\newenvironment{proof}[1][Demostración]{\par\noindent\textbf{#1.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{Esquema Maestro de Agotamiento Constructivo de las Seis Ramas del Nivel~2 ($N_2$), Tricotomía Aritmética Módulo~8 y Puente de Ejes Mixtos por Coprimalidad}\\[6pt]
+\large Teorema \#5 del Índice Maestro de MILO (\texttt{teorema\_maestro\_agotamiento\_nivel\_2})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{Honda, Tolima, 18 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se presenta y certifica formalmente en Lean~4.36.0 + Mathlib el \textbf{Teorema~\#5 del Índice Maestro de MILO} (\texttt{teorema\_maestro\_agotamiento\_nivel\_2}), originado en el módulo de auditoría estructural \texttt{FORMAL/AuditoriaPrecisionesNivel2.lean}. El teorema establece el principio constructivo de agotamiento sobre las seis ramas estructurales del Nivel~2 ($N_2$, centros biprimos $E = p^a q^b$ con primos distintos $p, q \equiv 1 \pmod 4$) dentro del problema $9/9$ estrictamente positivo de cuadrados mágicos $3 \times 3$ de cuadrados perfectos, sin depender de ningún axioma externo (\texttt{0} axiomas en \texttt{\#print axioms}). Junto con el extracto puro se certifican cinco motores estructurales: (i)~la biyección constructiva \texttt{RamaNivel2 $\simeq$ Fin 6} y la tricotomía aritmética exacta módulo~8 de pares primos $p, q \equiv 1 \pmod 4$; (ii)~la demostración formal de independencia estricta de las seis hipótesis de exclusión (ninguna es redundante); (iii)~el puente algebraico de contradicción por coprimalidad en la rama de ejes mixtos (\texttt{ejes\_mixtos\_con\_coprimalidad}); (iv)~la clasificación exacta de los cinco centros biprimos de referencia de MILO ($65, 221, 325, 425, 697$) y de los $55$ pares ordenados de primos $p < q < 100$; y (v)~el Teorema Maestro de integración (\texttt{teorema\_5\_maestro}).
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados mágicos $3 \times 3$ de cuadrados perfectos, Nivel~2 ($N_2$), centros biprimos, agotamiento de ramas, tricotomía módulo~8, coprimalidad, verificación formal en Lean~4.
+
+\section{Introducción y alcance del resultado}
+
+El proyecto \textbf{MILO} estudia el problema $9/9$ estrictamente positivo de cuadrados mágicos $3 \times 3$ formados por nueve cuadrados perfectos positivos distintos $+z^2 > 0$ ($z \in \mathbb{Z}_{>0}$), primitivos y con las ocho sumas mágicas iguales (tres filas, tres columnas y dos diagonales). Si el centro del cuadrado mágico es $E^2$, las cuatro parejas periféricas satisfacen $x_k^2 + y_k^2 = 2 E^2$ ($k = 1, 2, 3, 4$), lo que fuerza que todo factor primo impar de $E$ sea congruente con $1 \pmod 4$ y organiza la demostración por el número $\omega(E)$ de factores primos distintos de $E$.
+
+Dentro de esta arquitectura, el Nivel~1 ($N_1$, $\omega(E) = 1$) y el Nivel~2 ($N_2$, $\omega(E) = 2$, centros biprimos $E = p^a q^b$ con $p, q \equiv 1 \pmod 4$ distintos) están cerrados en MILO. En la auditoría formal de precisiones del Nivel~2 (\texttt{FORMAL/AuditoriaPrecisionesNivel2.lean}), la arquitectura global del cierre de $N_2$ se particiona en exactamente seis ramas estructurales representadas por el tipo inductivo \texttt{RamaNivel2}:
+\begin{enumerate}
+  \item \texttt{exponente\_unitario}: casos con algún exponente igual a $1$;
+  \item \texttt{especiales\_UV\_intercamb}: configuraciones especiales con intercambio de ejes $(U, V)$;
+  \item \texttt{asignacion\_mixta}: configuraciones de ejes mixtos;
+  \item \texttt{ambos\_5\_mod\_8}: centros biprimos con $p \equiv 5 \pmod 8$ y $q \equiv 5 \pmod 8$;
+  \item \texttt{mixto\_1\_y\_5\_mod\_8}: centros biprimos con un primo $\equiv 1 \pmod 8$ y el otro $\equiv 5 \pmod 8$;
+  \item \texttt{ambos\_1\_mod\_8\_dir\_cruz}: centros biprimos con $p \equiv 1 \pmod 8$ y $q \equiv 1 \pmod 8$ (ramas directa y cruzada).
+\end{enumerate}
+
+\begin{theorem}[Teorema \#5 de MILO — \texttt{teorema\_maestro\_agotamiento\_nivel\_2}]
+Sea $r \in \mathrm{RamaNivel2}$. Si se dispone de las seis exclusiones
+\[
+h_1 : (r = \mathrm{exponente\_unitario} \to \bot), \quad \dots, \quad h_6 : (r = \mathrm{ambos\_1\_mod\_8\_dir\_cruz} \to \bot),
+\]
+entonces se deduce $\bot$ (\texttt{False}) constructivamente y sin ningún axioma adicional.
+\end{theorem}
+
+\paragraph{Delimitación honesta del alcance.}
+El Teorema~\#5 formaliza con precisión el ensamblaje lógico de agotamiento de las seis ramas del Nivel~2: certifica de manera incondicional que no existen ramas ocultas fuera de las seis etiquetas de \texttt{RamaNivel2}, que las seis hipótesis de exclusión son mutuamente independientes, que la tricotomía módulo~8 particiona exhaustivamente todos los pares de primos $p, q \equiv 1 \pmod 4$, y que el puente de ejes mixtos deduce las contradicciones por coprimalidad sin asumirlas como axioma. Las pruebas aritméticas individuales de cada rama específica de $N_2$ se certifican en los módulos dedicados de \texttt{FORMAL/}, mientras que el cierre global del Nivel~3 ($N_3$), el problema $8/9$ positivo, un segundo $7/9$ distinto de \texttt{AB1} y el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Partición exacta de \texttt{RamaNivel2} y tricotomía módulo 8}
+
+\begin{proposition}[Motor 1 — Biyección con $\mathrm{Fin}\,6$ y tricotomía aritmética módulo 8]
+El tipo inductivo \texttt{RamaNivel2} admite una biyección constructiva explícita $\mathrm{RamaNivel2} \simeq \mathrm{Fin}\,6$. Además, para todo par de enteros naturales $p, q \in \mathbb{N}$ con $p \equiv 1 \pmod 4$ y $q \equiv 1 \pmod 4$, se verifica exactamente una de las tres condiciones mutuamente excluyentes:
+\begin{enumerate}
+  \item $p \equiv 5 \pmod 8$ y $q \equiv 5 \pmod 8$ (\texttt{ambos\_5\_mod\_8});
+  \item $(p \equiv 5 \pmod 8 \land q \equiv 1 \pmod 8) \lor (p \equiv 1 \pmod 8 \land q \equiv 5 \pmod 8)$ (\texttt{mixto\_1\_y\_5\_mod\_8});
+  \item $p \equiv 1 \pmod 8$ y $q \equiv 1 \pmod 8$ (\texttt{ambos\_1\_mod\_8\_dir\_cruz}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Si $p \equiv 1 \pmod 4$, entonces $p = 4k + 1$ para algún $k \in \mathbb{N}$. Según la paridad de $k$, se tiene $p = 8m + 1 \equiv 1 \pmod 8$ (si $k = 2m$) o $p = 8m + 5 \equiv 5 \pmod 8$ (si $k = 2m + 1$). Análogamente, $q \bmod 8 \in \{1, 5\}$. El producto cartesiano $\{1, 5\} \times \{1, 5\}$ consta de exactamente cuatro pares ordenados: $(5, 5)$ corresponde a la clase~1, los dos pares $(5, 1)$ y $(1, 5)$ a la clase~2, y $(1, 1)$ a la clase~3. La exhaustividad y la disyunción por pares quedan así probadas incondicionalmente.
+\end{proof}
+
+\section{Independencia de las seis hipótesis y puente de ejes mixtos}
+
+\begin{proposition}[Motor 2 — Independencia estricta de las seis hipótesis]
+Ninguna de las seis hipótesis $h_1, h_2, h_3, h_4, h_5, h_6$ del Teorema~\#5 es redundante: para cada índice $i \in \{1, \dots, 6\}$, existe un elemento concreto $r_i \in \mathrm{RamaNivel2}$ que satisface simultáneamente las cinco hipótesis $h_j$ con $j \ne i$ (esto es, $r_i \ne \text{rama}_j$ para todo $j \ne i$).
+\end{proposition}
+
+\begin{proof}
+Los seis constructores del tipo inductivo \texttt{RamaNivel2} son distintos dos a dos por la propiedad de inyectividad y disyunción de constructores. Basta elegir $r_i$ igual al $i$-ésimo constructor para satisfacer todas las desigualdades $r_i \ne r_j$ ($j \ne i$). En Lean~4 esta verificación se certifica sin ningún axioma (\texttt{0} axiomas).
+\end{proof}
+
+\begin{proposition}[Motor 3 — Puente algebraico de ejes mixtos por coprimalidad]
+Sean $X, Y, W, \tau, q, R, f \in \mathbb{Z}$ tales que $\tau \in \{1, -1\}$ y $X + Y + W = \tau(X - Y)$. Supongamos además:
+\begin{itemize}
+  \item si $X + Y - W = X + 3Y$, entonces $q \mid (X + 3Y)$ y $(q \mid (X + 3Y) \implies q \mid R)$, con $\mathrm{IsCoprime}(q, R)$ y $q$ no invertible;
+  \item si $W = -2X$, entonces $f \mid W$ y $\mathrm{IsCoprime}(f, W)$, con $f$ no invertible.
+\end{itemize}
+Entonces el sistema conduce necesariamente a contradicción ($\bot$).
+\end{proposition}
+
+\begin{proof}
+Si $\tau = 1$, la ecuación $X + Y + W = X - Y$ implica $W = -2Y$, de donde $X + Y - W = X + 3Y$. Las hipótesis entregan $q \mid R$; como además $q \mid q$ y $\mathrm{IsCoprime}(q, R)$, resulta que $q$ es una unidad en $\mathbb{Z}$, contradiciendo $\neg \mathrm{IsUnit}(q)$. Si $\tau = -1$, la ecuación $X + Y + W = -(X - Y) = -X + Y$ implica $W = -2X$. Las hipótesis entregan $f \mid W$ y $\mathrm{IsCoprime}(f, W)$, por lo que $f$ es una unidad en $\mathbb{Z}$, contradiciendo $\neg \mathrm{IsUnit}(f)$.
+\end{proof}
+
+\section{Testigos exactos de centros biprimos de referencia y verificación en Lean 4}
+
+La Tabla~\ref{tab:centrosN2} muestra la clasificación exacta módulo~8 de los cinco centros biprimos de referencia utilizados en MILO ($65, 221, 325, 425, 697$), verificada en SymPy y Lean~4. Además, sobre todos los $55$ pares ordenados de primos $p < q < 100$ con $p, q \equiv 1 \pmod 4$ ($11$ primos), la verificación exacta en SymPy particiona exhaustivamente los $55$ pares en $15$ de clase \texttt{ambos\_5\_mod\_8}, $30$ de clase \texttt{mixto\_1\_y\_5\_mod\_8} y $10$ de clase \texttt{ambos\_1\_mod\_8\_dir\_cruz} ($15 + 30 + 10 = 55$).
+
+\begin{table}[ht]
+\centering
+\caption{Clasificación exacta módulo~8 de los centros biprimos de referencia de MILO.}
+\label{tab:centrosN2}
+\small
+\begin{tabular}{r l c c l}
+\hline
+Centro $E$ & Factorización $p^a q^b$ & $p \bmod 8$ & $q \bmod 8$ & Rama modular en $N_2$ \\
+\hline
+$65$ & $5^1 \cdot 13^1$ & $5$ & $5$ & \texttt{ambos\_5\_mod\_8} \\
+$221$ & $13^1 \cdot 17^1$ & $5$ & $1$ & \texttt{mixto\_1\_y\_5\_mod\_8} \\
+$325$ & $5^2 \cdot 13^1$ & $5$ & $5$ & \texttt{ambos\_5\_mod\_8} \\
+$425$ & $5^2 \cdot 17^1$ & $5$ & $1$ & \texttt{mixto\_1\_y\_5\_mod\_8} \\
+$697$ & $17^1 \cdot 41^1$ & $1$ & $1$ & \texttt{ambos\_1\_mod\_8\_dir\_cruz} \\
+\hline
+\end{tabular}
+\end{table}
+
+Ambos módulos Lean~4 del paquete fueron compilados en serie bajo Lean~4.36.0 + Mathlib (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}), con \texttt{EXIT\_CODE = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS: 0}. La Tabla~\ref{tab:lean5} resume las declaraciones certificadas y sus axiomas.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondencia formal en Lean~4.36.0 + Mathlib para el Teorema~\#5 de MILO.}
+\label{tab:lean5}
+\footnotesize
+\begin{tabular}{p{0.41\linewidth} p{0.33\linewidth} p{0.20\linewidth}}
+\hline
+\textbf{Declaración Lean 4} & \textbf{Contenido matemático} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{MILO.Teorema5.teorema\_maestro\_agotamiento\_nivel\_2} & Extracto puro del Teorema~\#5 & \texttt{0 axiomas} \\
+\texttt{equiv\_ramas\_nivel2\_fin6} & Biyección constructiva $\mathrm{RamaNivel2} \simeq \mathrm{Fin}\,6$ & \texttt{[propext]} \\
+\texttt{tricotomia\_biprimo\_mod8} & Partición exhaustiva y disjunta mod~8 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{independencia\_seis\_hipotesis\_N2} & No redundancia de las 6 hipótesis & \texttt{0 axiomas} \\
+\texttt{ejes\_mixtos\_con\_coprimalidad} & Contradicción por coprimalidad en ejes mixtos & \texttt{[propext, Quot.sound]} \\
+\texttt{testigos\_centros\_biprimos\_referencia} & Clasificación de $65, 221, 325, 425, 697$ & \texttt{[propext]} \\
+\texttt{teorema\_5\_maestro} & Integración unificada de todos los motores & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{milo-auditoria}
+G.~A.~Rojas Avilés, \emph{Módulo formal \texttt{FORMAL/AuditoriaPrecisionesNivel2.lean} (líneas 7--78)}, Repositorio MILO, Honda, Tolima, Colombia, 2026.
+
+\bibitem{milo-indice}
+G.~A.~Rojas Avilés, \emph{Índice Maestro Inmutable de Teoremas de MILO (\texttt{INDICE\_TEOREMAS\_MILO.md}, Teorema~\#5)}, MILO, Honda, Tolima, Colombia, 2026.
+
+\bibitem{milo-cuaderno}
+G.~A.~Rojas Avilés, \emph{Cuaderno Acumulativo de Investigación MILO y Cuaderno de Teoremas MILO}, ediciones fechadas en \texttt{PDF/}, Honda, Tolima, Colombia, 2026.
+
+\bibitem{milo-demo5}
+G.~A.~Rojas Avilés, \emph{Demostración Completa del Teorema~\#5 de MILO (\texttt{Demostracion\_Completa\_Teorema\_5.pdf})}, documento adjunto en este paquete, Honda, Tolima, Colombia, 2026.
+\end{thebibliography}
+
+\end{document}
